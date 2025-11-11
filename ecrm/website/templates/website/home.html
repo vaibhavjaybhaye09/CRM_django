@@ -1,0 +1,62 @@
+{% extends 'website/base.html' %}
+
+
+{% block content %}
+{% if not user.is_authenticated %}
+<div class="col-md-6 offset-md-3">
+    <h2>Login</h2>
+    <br>    
+<form action="{% url 'home' %}" method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <input type="text" class="form-control" name="username" placeholder="Username" required>
+  </div>
+  <br>
+  <div class="mb-3">
+    <input type="password" class="form-control" name="password" placeholder="Password" required>    
+  </div>
+  <button type="submit" class="btn btn-secondary">Login</button>
+</div>
+</form>
+</div>
+{% endif %}
+{% if user.is_authenticated %}
+<DIV>
+    <H1>
+        Welcome to Django CRM Application
+
+    </H1>
+    <a href="{% url 'create' %}" class="btn btn-primary">Create Record</a>
+</DIV>
+<div>
+    <h2>Records</h2>
+    <br>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in rec %}
+            <tr>
+                <td>{{ record.first_name }}</td>
+                <td>{{ record.last_name }}</td>
+                <td>{{ record.email }}</td>
+                <td>{{ record.phone }}</td>
+                <td>
+                    <a href="{% url 'update' record.pk %}" class="btn btn-primary btn-sm">Update</a>
+                    <a href="{% url 'delete' record.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{% endblock %}

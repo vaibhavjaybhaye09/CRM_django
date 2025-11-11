@@ -1,0 +1,51 @@
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from django import forms
+from .models import Rcord
+
+class RecordForm(forms.ModelForm):
+    class Meta:
+        model = Rcord
+        exclude = '__all__'
+
+class SignUpForm(UserCreationForm):
+    email = forms.EmailField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Email Address'})
+    )
+    first_name = forms.CharField(
+        label="",
+        max_length=100,
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'First Name'})
+    )
+    last_name = forms.CharField(
+        label="",
+        max_length=100,
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Last Name'})
+    )
+
+    class Meta:
+        model = User
+        fields = ['username', 'first_name', 'last_name', 'email', 'password1', 'password2']
+
+    # # Customize default widgets for username and passwords too
+    # def __init__(self, *args, **kwargs):
+    #     super(SignUpForm, self).__init__(*args, **kwargs)
+    #     self.fields['username'].widget.attrs.update({
+    #         'class': 'form-control',
+    #         'placeholder': 'Username',
+    #         'label': '',
+    #     })
+    #     self.fields['password1'].widget.attrs.update({
+    #         'class': 'form-control',
+    #         'placeholder': 'Password',
+    #         'label': '',
+    #     })
+    #     self.fields['password2'].widget.attrs.update({
+    #         'class': 'form-control',
+    #         'placeholder': 'Confirm Password',
+    #         'label': '',
+    #     })
+
+    def __str__(self):
+        return self.email
